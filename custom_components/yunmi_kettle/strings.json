@@ -71,7 +71,11 @@
       "profile_duration": { "name": "Profile {profile} keep-warm time" }
     },
     "select": {
-      "active_profile": { "name": "Active profile" }
+      "active_profile": { "name": "Active profile" },
+      "keepwarm_mode": {
+        "name": "Keep-warm mode",
+        "state": { "after_boil": "After boil", "without_boil": "Without boil" }
+      }
     },
     "switch": {
       "keepwarm": { "name": "Keep warm after boil" }

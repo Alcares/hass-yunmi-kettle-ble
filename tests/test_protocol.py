@@ -472,6 +472,7 @@ class CoordinatorTests(unittest.IsolatedAsyncioTestCase):
             {
                 (2, 1): 0,
                 (3, 6): 25,
+                (3, 1): 1,
                 (3, 3): 4,
                 (5, 5): 90,
                 (5, 10): 24,
@@ -479,6 +480,7 @@ class CoordinatorTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(data["status"], 0)
         self.assertEqual(data["current_temp"], 25)
+        self.assertEqual(data["keepwarm_mode"], 1)
         self.assertEqual(data["active_profile"], 4)
         self.assertEqual(data["profile_temp_5"], 90)
         self.assertEqual(data["profile_temp"], 90)

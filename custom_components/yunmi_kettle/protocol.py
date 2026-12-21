@@ -429,6 +429,7 @@ class YunmiKettle:
     SUBSCRIBE_PAIRS = [
         (2, 1),  # status
         (3, 6),  # current temp
+        (3, 1),  # keep-warm mode
         (3, 2),  # keep-warm switch
         (3, 3),  # active profile
         (5, 1),

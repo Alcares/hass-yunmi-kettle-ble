@@ -72,7 +72,11 @@
       "profile_duration": { "name": "Профиль {profile}: время подогрева" }
     },
     "select": {
-      "active_profile": { "name": "Активный профиль" }
+      "active_profile": { "name": "Активный профиль" },
+      "keepwarm_mode": {
+        "name": "Режим подогрева",
+        "state": { "after_boil": "После кипячения", "without_boil": "Без кипячения" }
+      }
     },
     "switch": {
       "keepwarm": { "name": "Подогрев после кипячения" }

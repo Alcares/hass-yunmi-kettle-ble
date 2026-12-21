@@ -72,7 +72,11 @@
       "profile_duration": { "name": "Doba udržování teploty pro profil {profile}" }
     },
     "select": {
-      "active_profile": { "name": "Aktivní profil" }
+      "active_profile": { "name": "Aktivní profil" },
+      "keepwarm_mode": {
+        "name": "Režim udržování teploty",
+        "state": { "after_boil": "Po varu", "without_boil": "Bez varu" }
+      }
     },
     "switch": {
       "keepwarm": { "name": "Udržovat teplotu po varu" }

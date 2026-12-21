@@ -92,5 +92,10 @@ STATUS_NAMES = {
     5: "abnormal",
 }
 
+KEEPWARM_MODE_NAMES = {
+    0: "after_boil",
+    1: "without_boil",
+}
+
 VTYPE_U8 = 0x10
 VTYPE_U16 = 0x30

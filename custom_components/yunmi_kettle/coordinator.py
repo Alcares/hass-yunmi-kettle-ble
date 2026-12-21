@@ -40,6 +40,7 @@ from .const import (
     PROFILE_COUNT,
     PROP_ACTIVE_PROFILE,
     PROP_CURRENT_TEMP,
+    PROP_KEEPWARM_MODE,
     PROP_KEEPWARM_SWITCH,
     PROP_PROFILE_DURATION,
     PROP_PROFILE_TEMP,
@@ -412,6 +413,8 @@ class YunmiKettleCoordinator(DataUpdateCoordinator[dict[str, int]]):
                 data["current_temp"] = value
             elif (siid, piid) == PROP_STATUS:
                 data["status"] = value
+            elif (siid, piid) == PROP_KEEPWARM_MODE:
+                data["keepwarm_mode"] = value
             elif (siid, piid) == PROP_KEEPWARM_SWITCH:
                 data["keepwarm"] = value
             elif (siid, piid) == PROP_ACTIVE_PROFILE:
@@ -520,7 +523,7 @@ class YunmiKettleCoordinator(DataUpdateCoordinator[dict[str, int]]):
                 else:
                     # The initial snapshot already subscribed every surfaced property.
                     # Pushes remain live, so one status read is enough to verify that the
-                    # persistent GATT session still responds. Re-subscribing all fourteen
+                    # persistent GATT session still responds. Re-subscribing all fifteen
                     # properties on every watchdog tick needlessly disturbs the device.
                     properties = await dev.read_many([PROP_STATUS])
                     self._last_watchdog = datetime.now(UTC)
@@ -625,3 +628,7 @@ class YunmiKettleCoordinator(DataUpdateCoordinator[dict[str, int]]):
     async def async_set_keepwarm(self, on: bool) -> None:
         """Enable or disable keep-warm after boiling."""
         await self._async_set_property(PROP_KEEPWARM_SWITCH, 1 if on else 0)
+
+    async def async_set_keepwarm_mode(self, mode: int) -> None:
+        """Select keep-warm after boiling (0) or without boiling (1)."""
+        await self._async_set_property(PROP_KEEPWARM_MODE, mode)
