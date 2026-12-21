@@ -253,7 +253,8 @@ class YunmiKettleCoordinator(DataUpdateCoordinator[dict[str, int]]):
             return
         if self._reconnect_task is not None and not self._reconnect_task.done():
             return
-        self._reconnect_task = self.hass.async_create_task(
+        self._reconnect_task = self.config_entry.async_create_background_task(
+            self.hass,
             self._async_refresh_after_advertisement(self.reconnect_backoff_remaining),
             f"{DOMAIN} reconnect {service_info.address}",
         )
@@ -323,7 +324,8 @@ class YunmiKettleCoordinator(DataUpdateCoordinator[dict[str, int]]):
         """Debounce a brief weak-signal disconnect without hiding a real outage."""
         self._cancel_disconnect_grace()
         self._disconnect_grace_deadline = monotonic() + DISCONNECT_GRACE_PERIOD
-        self._disconnect_grace_task = self.hass.async_create_task(
+        self._disconnect_grace_task = self.config_entry.async_create_background_task(
+            self.hass,
             self._async_expire_disconnect_grace(error),
             f"{DOMAIN} disconnect grace {self.address}",
         )

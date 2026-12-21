@@ -459,6 +459,9 @@ class CoordinatorTests(unittest.IsolatedAsyncioTestCase):
                 "name": "Kettle",
             },
             options={},
+            async_create_background_task=lambda _hass, coro, name: asyncio.create_task(
+                coro, name=name
+            ),
         )
         hass = types.SimpleNamespace(
             loop=asyncio.get_running_loop(),
